@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant B as Browser / React
+    participant F as FastAPI Auth
+    participant DB as SQLAlchemy DB
+    B->>F: POST /auth/login (Origin checked, rate-limited)
+    F->>DB: Verify Argon2id hash
+    F-->>B: Set-Cookie janrakshak_session (HttpOnly JWT + jti)
+    B->>F: Protected Request (credentials: include)
+    F->>DB: Check jti not in revoked_tokens & user_id ownership
+    B->>F: POST /auth/logout
+    F->>DB: Insert jti into revoked_tokens

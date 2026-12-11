@@ -1,0 +1,5 @@
+flowchart LR
+    LOCK[AuditChainHead Row Lock] --> GEN[GENESIS 0x64 / latest_event_hash]
+    GEN --> E1[AuditEvent N: HMAC-SHA256]
+    E1 -->|previous_hash| E2[AuditEvent N+1: HMAC-SHA256]
+    E2 -->|verify_user_chain| VER[Detect Forks, Gaps & Tampering]

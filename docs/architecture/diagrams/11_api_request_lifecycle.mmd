@@ -1,0 +1,6 @@
+flowchart LR
+    B[Browser] --> CORS[CORS & Security Headers]
+    CORS --> CSRF[CSRF Origin & Rate Limit]
+    CSRF --> AUTH[JWT Cookie + jti + Ownership]
+    AUTH --> SVC[Service + Encryption + DB + Audit]
+    SVC --> RES[JSON or Private Stream Response]

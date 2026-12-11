@@ -1,0 +1,4 @@
+flowchart LR
+    U[Authenticated User] --> FORM[4-Step Detailed Form + Optional Financial/Evidence]
+    FORM --> ENC[AES-256-GCM Encrypted ComplaintRecord CMP-YYYY-...]
+    ENC --> TRK[Manual Status & External Reference Tracking + AuditEvent]

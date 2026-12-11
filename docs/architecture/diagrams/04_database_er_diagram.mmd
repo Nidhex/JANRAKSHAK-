@@ -1,0 +1,17 @@
+erDiagram
+    User ||--o{ Incident : owns
+    User ||--o{ RevokedToken : has
+    User ||--o{ EmailVerificationToken : has
+    User ||--o{ AIConsentRecord : logs
+    User ||--o{ AuditEvent : triggers
+    User ||--|| AuditChainHead : locks
+    Incident ||--o{ Evidence : contains
+    Incident ||--o| IncidentSummary : summarizes
+    Incident ||--o{ TimelineEvent : tracks
+    Incident ||--o{ SuspiciousAccount : tracks
+    Incident ||--o{ GeneratedReport : produces
+    Incident ||--o{ ComplaintRecord : links
+    Evidence ||--o| EvidenceMetadata : has
+    Evidence ||--o| ExtractedText : has
+    Evidence ||--o{ EvidenceAnalysis : analyzed_by
+    Evidence ||--o{ EvidenceCategory : tagged_with

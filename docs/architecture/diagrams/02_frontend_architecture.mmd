@@ -1,0 +1,6 @@
+flowchart TD
+    APP[App: AppProvider + BrowserRouter] --> PUB[Standalone Auth/Landing Pages]
+    APP --> LAYOUT[AppLayout: Sidebar, Topbar, MobileNav, ChecklistModal]
+    LAYOUT --> SUP[Public Support & Anonymous Report Pages]
+    LAYOUT --> GUARD[ProtectedRoute]
+    GUARD --> DASH[Dashboard, Incidents, Evidence, Search, Timeline, Reports, Detailed Complaint, Settings]

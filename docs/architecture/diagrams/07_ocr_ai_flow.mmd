@@ -1,0 +1,8 @@
+flowchart TB
+    EV[Decrypted Evidence] --> META[Pillow Safe EXIF Metadata - No GPS]
+    EV --> OCR[Tesseract OCR / TXT Read]
+    OCR --> ET[Encrypted ExtractedText: raw + edited]
+    ET --> LOC[LocalHeuristicProvider - Default]
+    ET -->|Explicit User Consent + PII Redaction| EXT[ExternalAIProvider]
+    LOC --> REV[Human Review: Confirm/Reject Categories & Approve Summary]
+    EXT --> REV

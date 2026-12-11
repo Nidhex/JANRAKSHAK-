@@ -1,0 +1,7 @@
+flowchart LR
+    U[Multipart Upload] --> S[64KiB Stream + 20MiB Limit]
+    S --> V[Magic Bytes + Pillow + UTF-8 Validation]
+    V --> H[Plaintext SHA-256 + Per-User Duplicate Check]
+    H --> E[AES-256-GCM Encrypt with UUID storage_key + AAD]
+    E --> DB[Persist Evidence + AuditEvent]
+    DB --> VER[Authorized Preview/Download & Integrity Verify]

@@ -1,0 +1,8 @@
+flowchart TB
+    MW[FastAPI main.py: CORS + Security Headers] --> RTR[API v1 Routers]
+    MW --> DEPS[Auth, CSRF Origin & Rate Limit Deps]
+    RTR --> SVC[Services Layer & Modular AI]
+    DEPS --> SVC
+    SVC --> REPO[Repositories + SQLAlchemy Models]
+    SVC --> STOR[PrivateStorage + Tesseract + ReportLab]
+    REPO --> DB[(SQLite / PostgreSQL)]

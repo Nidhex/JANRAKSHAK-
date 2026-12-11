@@ -1,0 +1,11 @@
+flowchart TB
+    subgraph LOCAL[Verified Local Dev]
+        VITE[Vite :5173] --> UV[Uvicorn :8000 + SQLite]
+    end
+    subgraph DOCKER[Configured Docker Compose]
+        NG[Nginx :8080] --> BE[FastAPI + Tesseract]
+        BE --> PG[(Postgres 16)]
+    end
+    subgraph FUTURE[Proposed Cloud - Not Implemented]
+        CF[Cloudflare Workers + Containers + D1 + R2 + DO]
+    end

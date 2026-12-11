@@ -1,0 +1,15 @@
+flowchart LR
+    U[User / Browser] --> FE[React + TypeScript SPA]
+    FE -->|REST + HttpOnly Cookie| API[FastAPI API v1 Routers]
+    API --> AUTH[Auth, CSRF & Rate Limit Deps]
+    API --> ENC[AES-256-GCM Encryption Service]
+    API --> OCR[Tesseract OCR & Pillow Metadata]
+    API --> AI[LocalHeuristic / Consent-Gated External AI]
+    API --> AUD[HMAC-SHA256 Audit Service]
+    API --> PDF[ReportLab PDF Service]
+    API --> CMP[Complaints & Timeline Services]
+    AUD --> DB[(SQLAlchemy: SQLite / PostgreSQL)]
+    CMP --> DB
+    ENC --> FS[(Private Storage: evidence / derived / reports)]
+    PDF --> FS
+    AI -.->|Redacted Text Only| EXT[External AI API]

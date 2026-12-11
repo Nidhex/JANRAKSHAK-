@@ -1,0 +1,4 @@
+flowchart LR
+    U[Public User /report/anonymous] --> RL[Rate Limit 10/300s]
+    RL --> ENC[Encrypt Narrative/Suspect + Attachments, user_id=NULL]
+    ENC --> REF[Return ANON-YYYY-XXXXXXXX, tracking_enabled=false]
