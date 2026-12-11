@@ -1,0 +1,59 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: janrakshak
+      POSTGRES_USER: janrakshak
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - janrakshak_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U janrakshak -d janrakshak"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      DEBUG: "false"
+      DATABASE_URL: postgresql+psycopg://janrakshak:${POSTGRES_PASSWORD}@db:5432/janrakshak
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set strong >=32 char JWT_SECRET_KEY}
+      EVIDENCE_ENCRYPTION_KEY: ${EVIDENCE_ENCRYPTION_KEY:?Set base64 AES-256 key}
+      AUDIT_HMAC_KEY: ${AUDIT_HMAC_KEY:?Set AUDIT_HMAC_KEY}
+      CORS_ORIGINS: ${CORS_ORIGINS:-https://localhost:8443}
+      FRONTEND_URL: ${FRONTEND_URL:-https://localhost:8443}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      COOKIE_SAMESITE: ${COOKIE_SAMESITE:-lax}
+      EMAIL_VERIFICATION_REQUIRED: ${EMAIL_VERIFICATION_REQUIRED:-false}
+      STORAGE_ROOT: /app/storage
+      EVIDENCE_STORAGE_DIR: /app/storage/evidence
+      DERIVED_STORAGE_DIR: /app/storage/derived
+      REPORTS_STORAGE_DIR: /app/storage/reports
+      TESSERACT_CMD: tesseract
+    volumes:
+      - janrakshak_storage:/app/storage
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: /api/v1
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  janrakshak_pgdata:
+  janrakshak_storage:

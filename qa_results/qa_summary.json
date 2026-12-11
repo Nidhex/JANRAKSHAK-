@@ -1,0 +1,122 @@
+{
+  "results": [
+    {
+      "test_case": "Unauthenticated Route Protection & No Modal",
+      "status": "PASS",
+      "expected": "Redirect to /login without checklist modal",
+      "actual": "Redirected to http://127.0.0.1:5174/login, dialog count=0",
+      "evidence": ""
+    },
+    {
+      "test_case": "Registration Without Email Verification",
+      "status": "PASS",
+      "expected": "User A registered without SMTP",
+      "actual": "Account created confirmation displayed",
+      "evidence": ""
+    },
+    {
+      "test_case": "First Login Checklist Modal Behaviour",
+      "status": "PASS",
+      "expected": "Shows on first login, Review Later preserves unseen, Continue persists seen, reopenable",
+      "actual": "All modal states verified",
+      "evidence": ""
+    },
+    {
+      "test_case": "Bilingual Language Switch & Reload Persistence",
+      "status": "PASS",
+      "expected": "Switch en->hi->reload->en without logout",
+      "actual": "Hindi persisted across reload and switched back to English",
+      "evidence": ""
+    },
+    {
+      "test_case": "Incident Creation via Browser",
+      "status": "PASS",
+      "expected": "Incident created with unique JR-* case code",
+      "actual": "Created incident d6f55225-f4f8-4eeb-8459-693bd8e0d08e",
+      "evidence": ""
+    },
+    {
+      "test_case": "Multi-File Evidence Upload via Browser",
+      "status": "PASS",
+      "expected": "PNG, JPG, TXT, PDF uploaded privately",
+      "actual": "4 files uploaded and displayed as saved",
+      "evidence": ""
+    },
+    {
+      "test_case": "Responsive Viewports (Desktop/Laptop/Tablet/Mobile)",
+      "status": "PASS",
+      "expected": "Zero horizontal overflow across 4 viewports",
+      "actual": "All tested routes passed with 0 overflow",
+      "evidence": ""
+    },
+    {
+      "test_case": "Guided Help Assistant & Emergency Link",
+      "status": "PASS",
+      "expected": "Displays predefined answer and emergency safety link",
+      "actual": "Verified threat Q&A and Emergency Safety link",
+      "evidence": ""
+    },
+    {
+      "test_case": "Auth Validation & Consent History",
+      "status": "PASS",
+      "expected": "Duplicate/weak/wrong rejected; consent grant+withdraw audited",
+      "actual": "2 consent records",
+      "evidence": ""
+    },
+    {
+      "test_case": "Evidence SHA-256, Download & Encryption at Rest",
+      "status": "PASS",
+      "expected": "Hashes match & disk files encrypted",
+      "actual": "28 UUID files encrypted",
+      "evidence": ""
+    },
+    {
+      "test_case": "Metadata Extraction & GPS Exclusion",
+      "status": "PASS",
+      "expected": "Dimensions/EXIF extracted, GPS excluded",
+      "actual": "480x240",
+      "evidence": ""
+    },
+    {
+      "test_case": "Tesseract Image OCR (Windows Host)",
+      "status": "BLOCKED",
+      "expected": "Extract text from PNG via Tesseract",
+      "actual": "503 Service Unavailable \u2014 tesseract.exe blocked by Windows Application Control",
+      "evidence": ""
+    },
+    {
+      "test_case": "AI, Timeline, Search, Accounts & Audit Chain",
+      "status": "PASS",
+      "expected": "All workflows functional & sensitive fields encrypted in DB",
+      "actual": "Timeline=5, Audit=16 valid",
+      "evidence": ""
+    },
+    {
+      "test_case": "PDF Report Generation, Encryption & Complaint Tracking",
+      "status": "PASS",
+      "expected": "Encrypted PDF matches plaintext SHA-256; complaint tracked manually",
+      "actual": "Report=cb79cff3-12ec-47d8-9af0-1c608a586e6d, Ref=CYB-QA-001",
+      "evidence": ""
+    },
+    {
+      "test_case": "Multi-User Isolation (User B vs User A)",
+      "status": "PASS",
+      "expected": "All 14 cross-user endpoints return 403/404 or 0 results",
+      "actual": "14/14 isolated",
+      "evidence": ""
+    }
+  ],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "failed_requests": [
+    "PATCH http://127.0.0.1:8001/api/v1/auth/me -> net::ERR_ABORTED"
+  ]
+}
